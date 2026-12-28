@@ -153,6 +153,87 @@ function isValidIsoDate(dateStr) {
   );
 }
 
+export const INDIAN_AIRPORTS = [
+  { code: 'DEL', city: 'New Delhi', name: 'Indira Gandhi Intl' },
+  { code: 'BOM', city: 'Mumbai', name: 'Chhatrapati Shivaji Maharaj Intl' },
+  { code: 'BLR', city: 'Bengaluru', name: 'Kempegowda Intl' },
+  { code: 'MAA', city: 'Chennai', name: 'Chennai Intl' },
+  { code: 'HYD', city: 'Hyderabad', name: 'Rajiv Gandhi Intl' },
+  { code: 'CCU', city: 'Kolkata', name: 'Netaji Subhas Chandra Bose Intl' },
+  { code: 'AMD', city: 'Ahmedabad', name: 'Sardar Vallabhbhai Patel Intl' },
+  { code: 'PNQ', city: 'Pune', name: 'Pune Airport' },
+  { code: 'GOI', city: 'Goa (Dabolim)', name: 'Dabolim Airport' },
+  { code: 'GOX', city: 'Goa (Mopa)', name: 'Manohar Intl' },
+  { code: 'COK', city: 'Kochi', name: 'Cochin Intl' },
+  { code: 'JAI', city: 'Jaipur', name: 'Jaipur Intl' },
+  { code: 'LKO', city: 'Lucknow', name: 'Chaudhary Charan Singh Intl' },
+  { code: 'ATQ', city: 'Amritsar', name: 'Sri Guru Ram Dass Jee Intl' },
+  { code: 'GAU', city: 'Guwahati', name: 'Lokpriya Gopinath Bordoloi Intl' },
+  { code: 'PAT', city: 'Patna', name: 'Jay Prakash Narayan Airport' },
+  { code: 'BBI', city: 'Bhubaneswar', name: 'Biju Patnaik Intl' },
+  { code: 'IXC', city: 'Chandigarh', name: 'Shaheed Bhagat Singh Intl' },
+  { code: 'TRV', city: 'Thiruvananthapuram', name: 'Trivandrum Intl' },
+  { code: 'CCJ', city: 'Kozhikode', name: 'Calicut Intl' },
+  { code: 'CNN', city: 'Kannur', name: 'Kannur Intl' },
+  { code: 'VTZ', city: 'Visakhapatnam', name: 'Visakhapatnam Intl' },
+  { code: 'IDR', city: 'Indore', name: 'Devi Ahilyabai Holkar Airport' },
+  { code: 'NAG', city: 'Nagpur', name: 'Dr. Babasaheb Ambedkar Intl' },
+  { code: 'SXR', city: 'Srinagar', name: 'Sheikh ul-Alam Intl' },
+  { code: 'IXB', city: 'Bagdogra (Siliguri)', name: 'Bagdogra Airport' },
+  { code: 'VNS', city: 'Varanasi', name: 'Lal Bahadur Shastri Intl' },
+  { code: 'RPR', city: 'Raipur', name: 'Swami Vivekananda Airport' },
+  { code: 'IXR', city: 'Ranchi', name: 'Birsa Munda Airport' },
+  { code: 'UDR', city: 'Udaipur', name: 'Maharana Pratap Airport' },
+  { code: 'JDH', city: 'Jodhpur', name: 'Jodhpur Airport' },
+  { code: 'IXJ', city: 'Jammu', name: 'Jammu Airport' },
+  { code: 'IXL', city: 'Leh', name: 'Kushok Bakula Rimpochee Airport' },
+  { code: 'IXZ', city: 'Port Blair', name: 'Veer Savarkar Intl' },
+  { code: 'CJB', city: 'Coimbatore', name: 'Coimbatore Intl' },
+  { code: 'IXM', city: 'Madurai', name: 'Madurai Airport' },
+  { code: 'TRZ', city: 'Tiruchirappalli', name: 'Tiruchirappalli Intl' },
+  { code: 'STV', city: 'Surat', name: 'Surat Intl' },
+  { code: 'BDQ', city: 'Vadodara', name: 'Vadodara Airport' },
+  { code: 'HSR', city: 'Rajkot', name: 'Rajkot Intl (Hirasar)' },
+  { code: 'BHO', city: 'Bhopal', name: 'Raja Bhoj Airport' },
+  { code: 'DED', city: 'Dehradun', name: 'Jolly Grant Airport' },
+  { code: 'IXE', city: 'Mangaluru', name: 'Mangaluru Intl' },
+  { code: 'VGA', city: 'Vijayawada', name: 'Vijayawada Intl' },
+  { code: 'TIR', city: 'Tirupati', name: 'Tirupati Airport' },
+  { code: 'MYQ', city: 'Mysore', name: 'Mysore Airport' },
+  { code: 'IXA', city: 'Agartala', name: 'Maharaja Bir Bikram Airport' },
+  { code: 'IMF', city: 'Imphal', name: 'Bir Tikendrajit Intl' },
+  { code: 'AJL', city: 'Aizawl', name: 'Lengpui Airport' },
+  { code: 'DMU', city: 'Dimapur', name: 'Dimapur Airport' },
+  { code: 'DIB', city: 'Dibrugarh', name: 'Dibrugarh Airport' },
+  { code: 'JRH', city: 'Jorhat', name: 'Jorhat Airport' },
+  { code: 'IXS', city: 'Silchar', name: 'Silchar Airport' },
+  { code: 'GOP', city: 'Gorakhpur', name: 'Gorakhpur Airport' },
+  { code: 'KNU', city: 'Kanpur', name: 'Kanpur Airport' },
+  { code: 'AGR', city: 'Agra', name: 'Agra Airport' },
+  { code: 'GWL', city: 'Gwalior', name: 'Rajmata Vijaya Raje Scindia Airport' },
+  { code: 'JLR', city: 'Jabalpur', name: 'Jabalpur Airport' },
+  { code: 'GAY', city: 'Gaya', name: 'Gaya Airport' },
+  { code: 'IXU', city: 'Aurangabad', name: 'Chhatrapati Sambhajinagar Airport' },
+  { code: 'KLH', city: 'Kolhapur', name: 'Kolhapur Airport' },
+  { code: 'HBX', city: 'Hubballi', name: 'Hubballi Airport' },
+  { code: 'IXG', city: 'Belagavi', name: 'Belagavi Airport' },
+  { code: 'BHU', city: 'Bhavnagar', name: 'Bhavnagar Airport' },
+  { code: 'JSA', city: 'Jaisalmer', name: 'Jaisalmer Airport' },
+  { code: 'DHM', city: 'Dharamshala', name: 'Kangra Airport' },
+  { code: 'KUU', city: 'Kullu-Manali', name: 'Bhuntar Airport' },
+  { code: 'SLV', city: 'Shimla', name: 'Shimla Airport' },
+  { code: 'AYJ', city: 'Ayodhya', name: 'Maharishi Valmiki Intl' },
+  { code: 'IXD', city: 'Prayagraj', name: 'Prayagraj Airport' }
+];
+
+export const AIRPORT_CITY_MAP = Object.fromEntries(
+  INDIAN_AIRPORTS.map((a) => [a.code, a.city])
+);
+
+const EXPLORE_DESTINATIONS = [
+  'JAI', 'LKO', 'ATQ', 'BOM', 'BLR', 'AMD', 'PNQ', 'GOI', 'HYD', 'CCU', 'MAA', 'COK'
+];
+
 export function validateSearchInput(raw, now = new Date()) {
   const errors = [];
   const from = String(raw?.from || '').trim().toUpperCase();
@@ -164,11 +245,11 @@ export function validateSearchInput(raw, now = new Date()) {
   const hasMaxPrice = raw?.maxPrice !== undefined && raw?.maxPrice !== null && String(raw.maxPrice).trim() !== '';
   const maxPrice = hasMaxPrice ? Number(raw.maxPrice) : null;
 
-  if (!/^[A-Z]{3}$/.test(from)) {
-    errors.push('Origin ("From") must be a 3-letter airport code (e.g., JFK).');
+  if (!/^[A-Z]{3}$/.test(from) || from === 'ANY') {
+    errors.push('Origin ("From") must be a 3-letter airport code (e.g., DEL).');
   }
   if (!/^[A-Z]{3}$/.test(to)) {
-    errors.push('Destination ("To") must be a 3-letter airport code (e.g., LAX).');
+    errors.push('Destination ("To") must be a 3-letter airport code or ANY.');
   }
   if (/^[A-Z]{3}$/.test(from) && /^[A-Z]{3}$/.test(to) && from === to) {
     errors.push('Origin and destination airports must be different.');
@@ -339,7 +420,9 @@ export async function searchTravelpayouts(params, { apiKey, fetchImpl = globalTh
 
   const url = new URL('https://api.travelpayouts.com/aviasales/v3/prices_for_dates');
   url.searchParams.set('origin', params.from);
-  url.searchParams.set('destination', params.to);
+  if (params.to !== 'ANY') {
+    url.searchParams.set('destination', params.to);
+  }
   url.searchParams.set('departure_at', params.departureDate);
   if (params.returnDate) {
     url.searchParams.set('return_at', params.returnDate);
@@ -349,7 +432,7 @@ export async function searchTravelpayouts(params, { apiKey, fetchImpl = globalTh
   }
   url.searchParams.set('cy', params.currency.toLowerCase());
   url.searchParams.set('sorting', 'price');
-  url.searchParams.set('limit', '10');
+  url.searchParams.set('limit', params.to === 'ANY' ? '30' : '10');
 
   try {
     const res = await fetchWithTimeout(
@@ -413,6 +496,7 @@ export async function searchTravelpayouts(params, { apiKey, fetchImpl = globalTh
         link = safeHttpUrl(item?.link || '');
       }
 
+      const destCode = String(item?.destination || (params.to !== 'ANY' ? params.to : '')).toUpperCase();
       fares.push({
         sourceId,
         source,
@@ -429,7 +513,9 @@ export async function searchTravelpayouts(params, { apiKey, fetchImpl = globalTh
         duration: formatDuration(durationMinutes),
         durationMinutes,
         stops,
-        link
+        link,
+        destination: destCode,
+        destinationCity: AIRPORT_CITY_MAP[destCode] || destCode
       });
     }
 
@@ -858,7 +944,201 @@ export function createSearchService({
     };
   }
 
+  async function runExploreSearch(params) {
+    const key = `explore|${getCacheKey(params)}`;
+    const currentNow = now();
+    const cached = cache.get(key);
+    if (cached && currentNow.getTime() - cached.timestamp < cacheTtlMs) {
+      return { ...cached.result, cachedHit: true };
+    }
+
+    const targets = EXPLORE_DESTINATIONS.filter((code) => code !== params.from);
+    const secrets = FLIGHT_SOURCES.map((s) => env[s.envKey]).filter(Boolean);
+
+    if (secrets.length === 0) {
+      const sampleFares = targets.map((destCode, idx) => {
+        const baseUsd = 38 + idx * 9 + (params.returnDate ? 35 : 0);
+        const rawUsd = Math.round(baseUsd * params.adults);
+        const { amount: totalPrice, isApproximate } = convertCurrency(rawUsd, 'USD', params.currency);
+        const airlines = ['IndiGo', 'Air India Express', 'Akasa Air', 'Air India', 'SpiceJet'];
+        const airline = airlines[idx % airlines.length];
+        return {
+          sourceId: 'sample',
+          source: 'Sample Data (made-up prices)',
+          isLive: false,
+          priceType: 'sample',
+          totalPrice,
+          currency: params.currency,
+          originalPrice: rawUsd,
+          originalCurrency: 'USD',
+          isApproximate,
+          airline,
+          flightNumbers: `${airline.slice(0, 2).toUpperCase()}${200 + idx * 17}`,
+          times: `${params.departureDate} ${String(6 + (idx % 12)).padStart(2, '0')}:15 → ${String(8 + (idx % 12)).padStart(2, '0')}:40`,
+          duration: formatDuration(95 + (idx % 5) * 25),
+          durationMinutes: 95 + (idx % 5) * 25,
+          stops: idx > 7 ? 1 : 0,
+          link: '',
+          destination: destCode,
+          destinationCity: AIRPORT_CITY_MAP[destCode] || destCode
+        };
+      });
+
+      const ranked = rankFares(sampleFares);
+      const bestPrice = ranked.mainFare ? ranked.mainFare.totalPrice : null;
+      const overBudget = params.maxPrice !== null && bestPrice !== null && bestPrice > params.maxPrice;
+      const result = {
+        params,
+        isExploreMode: true,
+        isSampleData: true,
+        allFailed: false,
+        overBudget,
+        noFaresFound: false,
+        autoSubstitutesTriggered: false,
+        substitutes: null,
+        ...ranked,
+        sources: FLIGHT_SOURCES.map((s) => ({
+          sourceId: s.id,
+          source: s.name,
+          status: 'no_key',
+          fareCount: 0,
+          message: `No ${s.envKey} configured`
+        })),
+        cachedHit: false
+      };
+      cache.set(key, { timestamp: currentNow.getTime(), result });
+      return result;
+    }
+
+    const exploreTargets = targets.slice(0, 8);
+    const collectedFares = [];
+    const sourceStatuses = new Map(
+      FLIGHT_SOURCES.map((s) => [
+        s.id,
+        {
+          sourceId: s.id,
+          source: s.name,
+          status: env[s.envKey] ? 'ok' : 'no_key',
+          fareCount: 0,
+          message: env[s.envKey] ? '' : `No ${s.envKey} configured`
+        }
+      ])
+    );
+
+    const tasks = [];
+    if (env.TRAVELPAYOUTS_TOKEN) {
+      tasks.push(
+        searchTravelpayouts(params, {
+          apiKey: env.TRAVELPAYOUTS_TOKEN,
+          fetchImpl,
+          timeoutMs,
+          secrets
+        }).then((r) => {
+          const st = sourceStatuses.get('travelpayouts');
+          st.status = r.status;
+          st.message = r.message || '';
+          st.fareCount += r.fares.length;
+          collectedFares.push(...r.fares);
+        })
+      );
+    }
+
+    for (const destCode of exploreTargets) {
+      const destParams = { ...params, to: destCode };
+      if (env.SERPAPI_KEY) {
+        tasks.push(
+          searchSerpApi(destParams, {
+            apiKey: env.SERPAPI_KEY,
+            fetchImpl,
+            timeoutMs,
+            secrets
+          }).then((r) => {
+            const st = sourceStatuses.get('serpapi');
+            if (r.status === 'error' && st.fareCount === 0) {
+              st.status = 'error';
+              st.message = r.message || '';
+            } else if (r.status === 'ok') {
+              st.status = 'ok';
+            }
+            st.fareCount += r.fares.length;
+            for (const f of r.fares) {
+              collectedFares.push({
+                ...f,
+                destination: destCode,
+                destinationCity: AIRPORT_CITY_MAP[destCode] || destCode
+              });
+            }
+          })
+        );
+      }
+      if (env.DUFFEL_TOKEN) {
+        tasks.push(
+          searchDuffel(destParams, {
+            apiKey: env.DUFFEL_TOKEN,
+            fetchImpl,
+            timeoutMs,
+            secrets
+          }).then((r) => {
+            const st = sourceStatuses.get('duffel');
+            st.status = r.status;
+            st.message = r.message || '';
+            st.fareCount += r.fares.length;
+            for (const f of r.fares) {
+              collectedFares.push({
+                ...f,
+                destination: destCode,
+                destinationCity: AIRPORT_CITY_MAP[destCode] || destCode
+              });
+            }
+          })
+        );
+      }
+    }
+
+    await Promise.all(tasks);
+
+    // Keep cheapest fare per destination + live/cached distinction
+    const byDest = new Map();
+    for (const f of collectedFares) {
+      const d = f.destination || 'UNK';
+      const existing = byDest.get(d);
+      if (!existing || f.totalPrice < existing.totalPrice) {
+        byDest.set(d, f);
+      }
+    }
+
+    const dedupedFares = [...byDest.values()];
+    const ranked = rankFares(dedupedFares);
+    const sources = [...sourceStatuses.values()];
+    const configured = sources.filter((s) => s.status !== 'no_key');
+    const allFailed = configured.length > 0 && configured.every((s) => s.status === 'error');
+    const bestPrice = ranked.mainFare ? ranked.mainFare.totalPrice : null;
+    const overBudget = params.maxPrice !== null && bestPrice !== null && bestPrice > params.maxPrice;
+    const noFaresFound = !allFailed && !ranked.mainFare;
+
+    const result = {
+      params,
+      isExploreMode: true,
+      isSampleData: false,
+      allFailed,
+      overBudget,
+      noFaresFound,
+      autoSubstitutesTriggered: false,
+      substitutes: null,
+      ...ranked,
+      sources,
+      cachedHit: false
+    };
+    if (!allFailed) {
+      cache.set(key, { timestamp: currentNow.getTime(), result });
+    }
+    return result;
+  }
+
   async function searchWithSubstitutes(params) {
+    if (params.to === 'ANY') {
+      return runExploreSearch(params);
+    }
     const main = await runSingleSearch(params);
     const bestPrice = main.mainFare ? main.mainFare.totalPrice : null;
     const overBudget =
@@ -932,6 +1212,11 @@ export function createAppServer(serviceOptions = {}) {
 
     if (req.method === 'GET' && reqUrl.pathname === '/api/health') {
       sendJson(res, 200, { ok: true });
+      return;
+    }
+
+    if (req.method === 'GET' && reqUrl.pathname === '/api/airports') {
+      sendJson(res, 200, { ok: true, airports: INDIAN_AIRPORTS });
       return;
     }
 
