@@ -343,12 +343,14 @@
         <form id="search-form" novalidate>
           <div class="form-grid">
             <div class="field">
-              <label for="from">From (Airport)</label>
-              <input id="from" name="from" class="uppercase" type="text" maxlength="3" placeholder="JFK" value="JFK" required autocomplete="off" />
+              <label for="fromSelect">From (Indian Airport)</label>
+              <select id="fromSelect" name="fromSelect" aria-label="Origin airport"></select>
+              <input id="fromCustom" name="fromCustom" class="uppercase hidden" type="text" maxlength="3" placeholder="e.g. JFK" autocomplete="off" aria-label="Custom origin airport code" />
             </div>
             <div class="field">
-              <label for="to">To (Airport)</label>
-              <input id="to" name="to" class="uppercase" type="text" maxlength="3" placeholder="LAX" value="LAX" required autocomplete="off" />
+              <label for="toSelect">To (City / All Cities)</label>
+              <select id="toSelect" name="toSelect" aria-label="Destination airport"></select>
+              <input id="toCustom" name="toCustom" class="uppercase hidden" type="text" maxlength="3" placeholder="e.g. DXB" autocomplete="off" aria-label="Custom destination airport code" />
             </div>
             <div class="field">
               <label for="departureDate">Departure Date</label>
@@ -365,12 +367,12 @@
             <div class="field">
               <label for="currency">Currency</label>
               <select id="currency" name="currency">
-                <option value="USD" selected>USD</option>
+                <option value="INR" selected>INR</option>
+                <option value="USD">USD</option>
                 <option value="EUR">EUR</option>
                 <option value="GBP">GBP</option>
                 <option value="CAD">CAD</option>
                 <option value="AUD">AUD</option>
-                <option value="INR">INR</option>
                 <option value="JPY">JPY</option>
                 <option value="CHF">CHF</option>
                 <option value="SGD">SGD</option>
@@ -404,6 +406,61 @@
     const resultsRegion = document.getElementById('results-region');
     const substitutesRegion = document.getElementById('substitutes-region');
     const departureInput = document.getElementById('departureDate');
+    const fromSelect = document.getElementById('fromSelect');
+    const fromCustom = document.getElementById('fromCustom');
+    const toSelect = document.getElementById('toSelect');
+    const toCustom = document.getElementById('toCustom');
+
+    const FALLBACK_AIRPORTS = [
+      { code: 'DEL', city: 'New Delhi', name: 'Indira Gandhi Intl' },
+      { code: 'BOM', city: 'Mumbai', name: 'Chhatrapati Shivaji Maharaj Intl' },
+      { code: 'BLR', city: 'Bengaluru', name: 'Kempegowda Intl' },
+      { code: 'MAA', city: 'Chennai', name: 'Chennai Intl' },
+      { code: 'HYD', city: 'Hyderabad', name: 'Rajiv Gandhi Intl' },
+      { code: 'CCU', city: 'Kolkata', name: 'Netaji Subhas Chandra Bose Intl' },
+      { code: 'AMD', city: 'Ahmedabad', name: 'Sardar Vallabhbhai Patel Intl' },
+      { code: 'PNQ', city: 'Pune', name: 'Pune Airport' },
+      { code: 'GOI', city: 'Goa (Dabolim)', name: 'Dabolim Airport' },
+      { code: 'COK', city: 'Kochi', name: 'Cochin Intl' },
+      { code: 'JAI', city: 'Jaipur', name: 'Jaipur Intl' },
+      { code: 'LKO', city: 'Lucknow', name: 'Chaudhary Charan Singh Intl' }
+    ];
+
+    function populateAirportDropdowns(airports) {
+      const makeOptions = (list) =>
+        list.map((a) => `<option value="${escapeHtml(a.code)}">${escapeHtml(a.code)} — ${escapeHtml(a.city)} (${escapeHtml(a.name)})</option>`).join('');
+
+      fromSelect.innerHTML =
+        makeOptions(airports) +
+        '<option value="CUSTOM">Other — type 3-letter IATA code</option>';
+      fromSelect.value = 'DEL';
+
+      toSelect.innerHTML =
+        '<option value="ANY" selected>ANY — All Cities (Find Cheapest Destination)</option>' +
+        makeOptions(airports) +
+        '<option value="CUSTOM">Other — type 3-letter IATA code</option>';
+      toSelect.value = 'ANY';
+    }
+
+    populateAirportDropdowns(FALLBACK_AIRPORTS);
+    fetch('/api/airports')
+      .then((r) => r.json())
+      .then((d) => {
+        if (d?.ok && Array.isArray(d.airports) && d.airports.length > 0) {
+          populateAirportDropdowns(d.airports);
+        }
+      })
+      .catch(() => {});
+
+    fromSelect.addEventListener('change', () => {
+      fromCustom.classList.toggle('hidden', fromSelect.value !== 'CUSTOM');
+      if (fromSelect.value === 'CUSTOM') fromCustom.focus();
+    });
+
+    toSelect.addEventListener('change', () => {
+      toCustom.classList.toggle('hidden', toSelect.value !== 'CUSTOM');
+      if (toSelect.value === 'CUSTOM') toCustom.focus();
+    });
 
     // Default departure date to 14 days from today so it is always a valid future date.
     (function initDefaultDate() {
@@ -460,7 +517,7 @@
       return '<span class="badge badge-cached">Cached (not live)</span>';
     }
 
-    function renderFareCard(fare, { isMain = false, changeLabel = '' } = {}) {
+    function renderFareCard(fare, { isMain = false, changeLabel = '', originCode = '' } = {}) {
       const link = safeUrl(fare.link);
       const approxHtml = fare.isApproximate
         ? `<span class="approx-note">(approx. from ${escapeHtml(formatMoney(fare.originalPrice, fare.originalCurrency))})</span>`
@@ -468,6 +525,9 @@
       const stopsText = fare.stops === 0 ? 'Nonstop' : `${fare.stops} stop${fare.stops === 1 ? '' : 's'}`;
       const changeHtml = changeLabel
         ? `<span class="badge badge-change">${escapeHtml(changeLabel)}</span>`
+        : '';
+      const destHtml = fare.destination
+        ? `<span class="badge badge-change">${escapeHtml(originCode ? `${originCode} → ` : '')}${escapeHtml(fare.destination)}${fare.destinationCity && fare.destinationCity !== fare.destination ? ` (${escapeHtml(fare.destinationCity)})` : ''}</span>`
         : '';
 
       return `
@@ -478,6 +538,7 @@
               ${approxHtml}
             </div>
             <div class="badges">
+              ${destHtml}
               ${changeHtml}
               ${priceBadge(fare)}
               <span class="badge">${escapeHtml(fare.source)}</span>
@@ -554,34 +615,40 @@
         banners.push('<div class="banner banner-warn"><strong>Cached price shown:</strong> No live fare was available, so the cheapest cached fare is highlighted. Please verify the live price before booking.</div>');
       }
       if (data.overBudget && data.mainFare) {
-        banners.push(`<div class="banner banner-warn"><strong>Over budget:</strong> Cheapest fare (${escapeHtml(formatMoney(data.mainFare.totalPrice, data.mainFare.currency))}) exceeds your max budget of ${escapeHtml(formatMoney(data.params.maxPrice, data.params.currency))}. Checking substitutes automatically…</div>`);
+        const prefix = data.isExploreMode ? 'All destinations over budget:' : 'Over budget:';
+        banners.push(`<div class="banner banner-warn"><strong>${prefix}</strong> Cheapest fare (${escapeHtml(formatMoney(data.mainFare.totalPrice, data.mainFare.currency))}) exceeds your max budget of ${escapeHtml(formatMoney(data.params.maxPrice, data.params.currency))}.${data.isExploreMode ? '' : ' Checking substitutes automatically…'}</div>`);
       }
       if (data.noFaresFound && !data.allFailed) {
-        banners.push('<div class="banner banner-info">No flights matched your exact search. Checking nearby dates and airports automatically…</div>');
+        banners.push(`<div class="banner banner-info">${data.isExploreMode ? 'No flights found from this airport on that date.' : 'No flights matched your exact search. Checking nearby dates and airports automatically…'}</div>`);
       }
 
       let mainHtml = '';
       if (data.mainFare) {
-        const heading = data.mainFare.isLive
-          ? 'Cheapest Live Fare (Total for all passengers)'
-          : data.isSampleData
-            ? 'Cheapest Sample Fare (Made-up)'
-            : 'Cheapest Cached Fare (Verify price)';
+        const heading = data.isExploreMode
+          ? `Cheapest City from ${data.params.from} on ${data.params.departureDate}`
+          : data.mainFare.isLive
+            ? 'Cheapest Live Fare (Total for all passengers)'
+            : data.isSampleData
+              ? 'Cheapest Sample Fare (Made-up)'
+              : 'Cheapest Cached Fare (Verify price)';
         mainHtml = `
           <section aria-label="Best fare">
             <h2 class="section-title">${escapeHtml(heading)}</h2>
-            ${renderFareCard(data.mainFare, { isMain: true })}
+            ${renderFareCard(data.mainFare, { isMain: true, originCode: data.isExploreMode ? data.params.from : '' })}
           </section>
         `;
       }
 
       let othersHtml = '';
       if (Array.isArray(data.otherFares) && data.otherFares.length > 0) {
+        const listTitle = data.isExploreMode
+          ? `Other Cities from ${data.params.from} (Cheapest to Most Expensive)`
+          : 'Other Fares (Cheapest to Most Expensive)';
         othersHtml = `
           <section class="card" aria-label="Other fares">
-            <h2 class="section-title">Other Fares (Cheapest to Most Expensive)</h2>
+            <h2 class="section-title">${escapeHtml(listTitle)}</h2>
             <div class="fare-list">
-              ${data.otherFares.map((f) => renderFareCard(f)).join('')}
+              ${data.otherFares.map((f) => renderFareCard(f, { originCode: data.isExploreMode ? data.params.from : '' })).join('')}
             </div>
           </section>
         `;
@@ -597,7 +664,7 @@
       if (data.substitutes) {
         subBtn.classList.add('hidden');
         renderSubstitutes(data.substitutes);
-      } else if (!data.allFailed && data.mainFare) {
+      } else if (!data.allFailed && data.mainFare && !data.isExploreMode) {
         subBtn.classList.remove('hidden');
         substitutesRegion.innerHTML = '';
       } else {
@@ -608,13 +675,15 @@
 
     function getFormPayload() {
       const fd = new FormData(form);
+      const fromVal = fromSelect.value === 'CUSTOM' ? fromCustom.value : fromSelect.value;
+      const toVal = toSelect.value === 'CUSTOM' ? toCustom.value : toSelect.value;
       return {
-        from: String(fd.get('from') || '').trim().toUpperCase(),
-        to: String(fd.get('to') || '').trim().toUpperCase(),
+        from: String(fromVal || '').trim().toUpperCase(),
+        to: String(toVal || '').trim().toUpperCase(),
         departureDate: String(fd.get('departureDate') || '').trim(),
         returnDate: String(fd.get('returnDate') || '').trim() || null,
         adults: Number(fd.get('adults') || 1),
-        currency: String(fd.get('currency') || 'USD').trim().toUpperCase(),
+        currency: String(fd.get('currency') || 'INR').trim().toUpperCase(),
         maxPrice: String(fd.get('maxPrice') || '').trim() || null
       };
     }
