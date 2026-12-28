@@ -611,7 +611,7 @@
       if (data.allFailed) {
         banners.push('<div class="banner banner-err"><strong>Could not check flight prices:</strong> Every configured flight source failed or timed out. Please try again shortly.</div>');
       }
-      if (data.usedCachedAsMain) {
+      if (data.usedCachedAsMain && !data.isSampleData) {
         banners.push('<div class="banner banner-warn"><strong>Cached price shown:</strong> No live fare was available, so the cheapest cached fare is highlighted. Please verify the live price before booking.</div>');
       }
       if (data.overBudget && data.mainFare) {
