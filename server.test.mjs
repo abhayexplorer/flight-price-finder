@@ -4,7 +4,8 @@ import {
   createSearchService,
   validateSearchInput,
   generateSubstituteCandidates,
-  sanitizeErrorMessage
+  sanitizeErrorMessage,
+  INDIAN_AIRPORTS
 } from './server.mjs';
 
 const FIXED_NOW = new Date('2027-01-01T12:00:00Z');
@@ -390,4 +391,49 @@ test('input validation & error sanitization', () => {
 
   const clean = sanitizeErrorMessage('https://serpapi.com/search.json?api_key=abc12345&q=1', ['abc12345']);
   assert.equal(clean.includes('abc12345'), false);
+});
+
+test('Indian airports list and Explore All Cities (to=ANY) mode', async () => {
+  assert.ok(INDIAN_AIRPORTS.length >= 50);
+  assert.ok(INDIAN_AIRPORTS.some((a) => a.code === 'DEL' && a.city === 'New Delhi'));
+
+  const validAny = validateSearchInput(
+    { from: 'DEL', to: 'ANY', departureDate: '2027-02-01', adults: 1, currency: 'INR' },
+    FIXED_NOW
+  );
+  assert.equal(validAny.ok, true);
+
+  // Sample mode explore from DEL
+  const sampleService = createSearchService({ env: {}, now: () => FIXED_NOW });
+  const sampleExplore = await sampleService.searchWithSubstitutes(validAny.params);
+  assert.equal(sampleExplore.isExploreMode, true);
+  assert.equal(sampleExplore.isSampleData, true);
+  assert.ok(sampleExplore.mainFare.destination);
+  assert.ok(sampleExplore.otherFares.length >= 5);
+  assert.ok(sampleExplore.mainFare.totalPrice <= sampleExplore.otherFares[0].totalPrice);
+
+  // Mocked Travelpayouts explore from DEL (omits destination param)
+  const tpService = createSearchService({
+    env: { TRAVELPAYOUTS_TOKEN: 'tp_tok' },
+    fetchImpl: async (url) => {
+      const u = new URL(url);
+      assert.equal(u.searchParams.get('origin'), 'DEL');
+      assert.equal(u.searchParams.get('destination'), null);
+      return jsonResponse({
+        success: true,
+        currency: 'inr',
+        data: [
+          { destination: 'BOM', price: 4200, airline: '6E', flight_number: '201', departure_at: '2027-02-01T08:00:00Z', transfers: 0, duration: 130 },
+          { destination: 'JAI', price: 2400, airline: 'SG', flight_number: '101', departure_at: '2027-02-01T06:00:00Z', transfers: 0, duration: 60 }
+        ]
+      });
+    },
+    now: () => FIXED_NOW
+  });
+  const tpExplore = await tpService.searchWithSubstitutes(validAny.params);
+  assert.equal(tpExplore.isExploreMode, true);
+  assert.equal(tpExplore.mainFare.destination, 'JAI');
+  assert.equal(tpExplore.mainFare.destinationCity, 'Jaipur');
+  assert.equal(tpExplore.mainFare.totalPrice, 2400);
+  assert.equal(tpExplore.otherFares[0].destination, 'BOM');
 });
