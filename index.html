@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flight Price Finder</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #dbe2ea;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f4c81;
+      --primary-hover: #0c3d68;
+      --accent: #0d9488;
+      --accent-bg: #f0fdfa;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --err-bg: #fef2f2;
+      --err-border: #ef4444;
+      --err-text: #991b1b;
+      --ok-bg: #ecfdf5;
+      --ok-text: #065f46;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a {
+      color: var(--primary);
+    }
+
+    :focus-visible {
+      outline: 3px solid #2563eb;
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    header {
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      margin: 0 0 4px;
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      background: #fff;
+      color: var(--text);
+      min-height: 44px;
+    }
+
+    .field input.uppercase {
+      text-transform: uppercase;
+    }
+
+    .form-actions {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button.btn {
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    button.btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    button.btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    button.btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    button.btn-secondary:hover:not(:disabled) {
+      background: #eff6ff;
+    }
+
+    button.btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .banner {
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      border: 1px solid;
+      font-size: 0.94rem;
+    }
+
+    .banner-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .banner-err {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    .banner-info {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1e3a8a;
+    }
+
+    .sources-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .source-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .source-pill.ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      border-color: #a7f3d0;
+    }
+
+    .source-pill.error {
+      background: var(--err-bg);
+      color: var(--err-text);
+      border-color: #fecaca;
+    }
+
+    .source-pill.muted {
+      background: var(--surface-alt);
+      color: var(--muted);
+    }
+
+    .best-fare-card {
+      border: 2px solid var(--accent);
+      background: var(--accent-bg);
+    }
+
+    .fare-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .price-tag {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .approx-note {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .badge-live {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .badge-cached {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge-sample {
+      background: #fce7f3;
+      color: #9d174d;
+    }
+
+    .badge-change {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .fare-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px 14px;
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-top: 8px;
+    }
+
+    .fare-meta span.label {
+      color: var(--muted);
+      font-size: 0.8rem;
+      display: block;
+    }
+
+    .fare-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fare-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: var(--surface);
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        padding: 14px 12px 36px;
+      }
+      .card {
+        padding: 14px;
+      }
+      .price-tag {
+        font-size: 1.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Flight Price Finder</h1>
+      <p>Searches multiple flight sources in parallel and checks nearby dates or airports if needed.</p>
+    </header>
+
+    <main>
+      <section class="card" aria-label="Flight search form">
+        <form id="search-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="from">From (Airport)</label>
+              <input id="from" name="from" class="uppercase" type="text" maxlength="3" placeholder="JFK" value="JFK" required autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="to">To (Airport)</label>
+              <input id="to" name="to" class="uppercase" type="text" maxlength="3" placeholder="LAX" value="LAX" required autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="departureDate">Departure Date</label>
+              <input id="departureDate" name="departureDate" type="date" required />
+            </div>
+            <div class="field">
+              <label for="returnDate">Return Date (Optional)</label>
+              <input id="returnDate" name="returnDate" type="date" />
+            </div>
+            <div class="field">
+              <label for="adults">Adults (1–9)</label>
+              <input id="adults" name="adults" type="number" min="1" max="9" value="1" required />
+            </div>
+            <div class="field">
+              <label for="currency">Currency</label>
+              <select id="currency" name="currency">
+                <option value="USD" selected>USD</option>
+                <option value="EUR">EUR</option>
+                <option value="GBP">GBP</option>
+                <option value="CAD">CAD</option>
+                <option value="AUD">AUD</option>
+                <option value="INR">INR</option>
+                <option value="JPY">JPY</option>
+                <option value="CHF">CHF</option>
+                <option value="SGD">SGD</option>
+                <option value="AED">AED</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="maxPrice">Max Total Price (Optional)</label>
+              <input id="maxPrice" name="maxPrice" type="number" min="1" step="any" placeholder="e.g. 500" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button id="search-btn" type="submit" class="btn btn-primary">Search Flights</button>
+            <button id="sub-btn" type="button" class="btn btn-secondary hidden">Look for cheaper dates and airports</button>
+          </div>
+        </form>
+      </section>
+
+      <div id="status-region" aria-live="polite"></div>
+      <div id="results-region"></div>
+      <div id="substitutes-region" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <script>
+    const form = document.getElementById('search-form');
+    const searchBtn = document.getElementById('search-btn');
+    const subBtn = document.getElementById('sub-btn');
+    const statusRegion = document.getElementById('status-region');
+    const resultsRegion = document.getElementById('results-region');
+    const substitutesRegion = document.getElementById('substitutes-region');
+    const departureInput = document.getElementById('departureDate');
+
+    // Default departure date to 14 days from today so it is always a valid future date.
+    (function initDefaultDate() {
+      const dt = new Date();
+      dt.setDate(dt.getDate() + 14);
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, '0');
+      const d = String(dt.getDate()).padStart(2, '0');
+      departureInput.value = `${y}-${m}-${d}`;
+    })();
+
+    let lastSearchState = null;
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeUrl(raw) {
+      if (typeof raw !== 'string' || !raw.trim()) return '';
+      try {
+        const u = new URL(raw);
+        return (u.protocol === 'http:' || u.protocol === 'https:') ? u.toString() : '';
+      } catch {
+        return '';
+      }
+    }
+
+    function formatMoney(amount, currency) {
+      const num = Number(amount);
+      if (!Number.isFinite(num)) return '—';
+      try {
+        return new Intl.NumberFormat(undefined, {
+          style: 'currency',
+          currency,
+          maximumFractionDigits: currency === 'JPY' ? 0 : 2
+        }).format(num);
+      } catch {
+        return `${num} ${currency}`;
+      }
+    }
+
+    function priceBadge(fare) {
+      if (fare.priceType === 'sample') {
+        return '<span class="badge badge-sample">Sample (Made-up)</span>';
+      }
+      if (fare.isLive) {
+        return '<span class="badge badge-live">Live price</span>';
+      }
+      return '<span class="badge badge-cached">Cached (not live)</span>';
+    }
+
+    function renderFareCard(fare, { isMain = false, changeLabel = '' } = {}) {
+      const link = safeUrl(fare.link);
+      const approxHtml = fare.isApproximate
+        ? `<span class="approx-note">(approx. from ${escapeHtml(formatMoney(fare.originalPrice, fare.originalCurrency))})</span>`
+        : '';
+      const stopsText = fare.stops === 0 ? 'Nonstop' : `${fare.stops} stop${fare.stops === 1 ? '' : 's'}`;
+      const changeHtml = changeLabel
+        ? `<span class="badge badge-change">${escapeHtml(changeLabel)}</span>`
+        : '';
+
+      return `
+        <article class="fare-item ${isMain ? 'card best-fare-card' : ''}">
+          <div class="fare-header">
+            <div>
+              <span class="price-tag">${escapeHtml(formatMoney(fare.totalPrice, fare.currency))}</span>
+              ${approxHtml}
+            </div>
+            <div class="badges">
+              ${changeHtml}
+              ${priceBadge(fare)}
+              <span class="badge">${escapeHtml(fare.source)}</span>
+            </div>
+          </div>
+          <div class="fare-meta">
+            <div><span class="label">Airline</span><strong>${escapeHtml(fare.airline)}</strong></div>
+            <div><span class="label">Flights</span>${escapeHtml(fare.flightNumbers)}</div>
+            <div><span class="label">Times</span>${escapeHtml(fare.times)}</div>
+            <div><span class="label">Duration</span>${escapeHtml(fare.duration)}</div>
+            <div><span class="label">Stops</span>${escapeHtml(stopsText)}</div>
+            ${link ? `<div><span class="label">Booking</span><a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">View offer</a></div>` : ''}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSources(sources) {
+      if (!Array.isArray(sources) || sources.length === 0) return '';
+      const pills = sources.map((s) => {
+        let cls = 'muted';
+        let label = '';
+        if (s.status === 'ok') {
+          cls = 'ok';
+          label = `${s.fareCount} fare${s.fareCount === 1 ? '' : 's'}`;
+        } else if (s.status === 'no_key') {
+          label = 'no key';
+        } else if (s.status === 'test_key') {
+          label = 'test key (not ranked)';
+        } else {
+          cls = 'error';
+          label = `error${s.message ? `: ${s.message}` : ''}`;
+        }
+        return `<span class="source-pill ${cls}"><strong>${escapeHtml(s.source)}:</strong> ${escapeHtml(label)}</span>`;
+      }).join('');
+      return `<div class="sources-row" aria-label="Source statuses">${pills}</div>`;
+    }
+
+    function renderSubstitutes(subData) {
+      if (!subData) {
+        substitutesRegion.innerHTML = '';
+        return;
+      }
+      const list = Array.isArray(subData.substitutes) ? subData.substitutes : [];
+      if (list.length === 0) {
+        substitutesRegion.innerHTML = `
+          <section class="card">
+            <h2 class="section-title">Nearby Dates &amp; Airports (${escapeHtml(subData.searchesRun)} searches checked)</h2>
+            <p>No cheaper substitutes found.</p>
+          </section>
+        `;
+        return;
+      }
+
+      substitutesRegion.innerHTML = `
+        <section class="card">
+          <h2 class="section-title">Substitute Options (${escapeHtml(subData.searchesRun)} searches checked)</h2>
+          <div class="fare-list">
+            ${list.map((f) => renderFareCard(f, { changeLabel: f.changeLabel })).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderResults(data) {
+      const banners = [];
+      if (data.isSampleData) {
+        banners.push('<div class="banner banner-warn"><strong>Sample Data Mode (made-up prices):</strong> No API keys are configured in <code>.env</code>. These prices are fictional and shown for testing only.</div>');
+      }
+      if (data.allFailed) {
+        banners.push('<div class="banner banner-err"><strong>Could not check flight prices:</strong> Every configured flight source failed or timed out. Please try again shortly.</div>');
+      }
+      if (data.usedCachedAsMain) {
+        banners.push('<div class="banner banner-warn"><strong>Cached price shown:</strong> No live fare was available, so the cheapest cached fare is highlighted. Please verify the live price before booking.</div>');
+      }
+      if (data.overBudget && data.mainFare) {
+        banners.push(`<div class="banner banner-warn"><strong>Over budget:</strong> Cheapest fare (${escapeHtml(formatMoney(data.mainFare.totalPrice, data.mainFare.currency))}) exceeds your max budget of ${escapeHtml(formatMoney(data.params.maxPrice, data.params.currency))}. Checking substitutes automatically…</div>`);
+      }
+      if (data.noFaresFound && !data.allFailed) {
+        banners.push('<div class="banner banner-info">No flights matched your exact search. Checking nearby dates and airports automatically…</div>');
+      }
+
+      let mainHtml = '';
+      if (data.mainFare) {
+        const heading = data.mainFare.isLive
+          ? 'Cheapest Live Fare (Total for all passengers)'
+          : data.isSampleData
+            ? 'Cheapest Sample Fare (Made-up)'
+            : 'Cheapest Cached Fare (Verify price)';
+        mainHtml = `
+          <section aria-label="Best fare">
+            <h2 class="section-title">${escapeHtml(heading)}</h2>
+            ${renderFareCard(data.mainFare, { isMain: true })}
+          </section>
+        `;
+      }
+
+      let othersHtml = '';
+      if (Array.isArray(data.otherFares) && data.otherFares.length > 0) {
+        othersHtml = `
+          <section class="card" aria-label="Other fares">
+            <h2 class="section-title">Other Fares (Cheapest to Most Expensive)</h2>
+            <div class="fare-list">
+              ${data.otherFares.map((f) => renderFareCard(f)).join('')}
+            </div>
+          </section>
+        `;
+      }
+
+      resultsRegion.innerHTML = `
+        ${banners.join('')}
+        ${renderSources(data.sources)}
+        ${mainHtml}
+        ${othersHtml}
+      `;
+
+      if (data.substitutes) {
+        subBtn.classList.add('hidden');
+        renderSubstitutes(data.substitutes);
+      } else if (!data.allFailed && data.mainFare) {
+        subBtn.classList.remove('hidden');
+        substitutesRegion.innerHTML = '';
+      } else {
+        subBtn.classList.add('hidden');
+        substitutesRegion.innerHTML = '';
+      }
+    }
+
+    function getFormPayload() {
+      const fd = new FormData(form);
+      return {
+        from: String(fd.get('from') || '').trim().toUpperCase(),
+        to: String(fd.get('to') || '').trim().toUpperCase(),
+        departureDate: String(fd.get('departureDate') || '').trim(),
+        returnDate: String(fd.get('returnDate') || '').trim() || null,
+        adults: Number(fd.get('adults') || 1),
+        currency: String(fd.get('currency') || 'USD').trim().toUpperCase(),
+        maxPrice: String(fd.get('maxPrice') || '').trim() || null
+      };
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = getFormPayload();
+      searchBtn.disabled = true;
+      subBtn.classList.add('hidden');
+      statusRegion.innerHTML = '<div class="banner banner-info">Searching flight sources…</div>';
+      resultsRegion.innerHTML = '';
+      substitutesRegion.innerHTML = '';
+
+      try {
+        const res = await fetch('/api/search', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          const msgs = Array.isArray(data.errors) ? data.errors : ['Search failed'];
+          statusRegion.innerHTML = `<div class="banner banner-err">${msgs.map(escapeHtml).join('<br>')}</div>`;
+          return;
+        }
+        statusRegion.innerHTML = '';
+        lastSearchState = {
+          params: data.params,
+          bestExistingPrice: data.mainFare ? data.mainFare.totalPrice : null
+        };
+        renderResults(data);
+      } catch {
+        statusRegion.innerHTML = '<div class="banner banner-err">Could not reach the local server.</div>';
+      } finally {
+        searchBtn.disabled = false;
+      }
+    });
+
+    subBtn.addEventListener('click', async () => {
+      if (!lastSearchState) return;
+      subBtn.disabled = true;
+      substitutesRegion.innerHTML = '<div class="banner banner-info">Looking for cheaper dates and airports…</div>';
+      try {
+        const res = await fetch('/api/substitutes', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ...lastSearchState.params,
+            bestExistingPrice: lastSearchState.bestExistingPrice
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          substitutesRegion.innerHTML = '<div class="banner banner-err">Could not check substitute options.</div>';
+          return;
+        }
+        renderSubstitutes(data);
+      } catch {
+        substitutesRegion.innerHTML = '<div class="banner banner-err">Could not reach the local server.</div>';
+      } finally {
+        subBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
